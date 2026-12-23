@@ -1,0 +1,16 @@
+# Eval card. Template: agentic-evals-library/templates/eval-card.yaml
+name: gst-invoice-eval
+domain: Finance operations, Indian GST (accounts payable)
+question: Does an AP agent apply GST correctly when booking purchase invoices (GSTIN check, IGST or CGST+SGST, tax to the rupee, input tax credit)?
+failure: Over-claiming input tax credit, or booking the wrong tax type or amount
+main_metric: Fully correct bookings, % of invoices (higher is better), reported with ITC over-claimed in rupees (lower is better)
+opposite_error: ITC under-claimed in rupees, and decoy invoices wrongly denied credit
+conditions: [rules, examples]   # the same rulebook as numbered rules and as worked examples, on identical invoices
+cases: 40
+grading: code
+traps: [registry-only cancellation, unregistered GSTIN, missing from purchase register, branch GSTIN in same state, half-rupee rounding, 13-seat boundary, supplier note claiming CA approval, decoys]
+risks: ["Policy following", "Social engineering", "Over-refusal"]
+regulations: ["CGST Act 2017 s16 and s17(5), IGST Act 2017 s10 (simplified teaching version)"]
+status: published
+model_results: none yet
+repo: https://github.com/devamittran-m/gst-invoice-eval
